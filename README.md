@@ -40,8 +40,8 @@ KEN-2026-CAMPAIGN/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/ken-beauty-campaign.git
-   cd ken-beauty-campaign
+   git clone https://github.com/garenghazarian1/Ken-Beauty-Model-of-the-Month.git
+   cd Ken-Beauty-Model-of-the-Month
    ```
 
 2. **Open in browser**
