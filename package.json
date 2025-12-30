@@ -1,0 +1,18 @@
+{
+  "name": "ken-beauty-campaign",
+  "version": "1.0.0",
+  "description": "Ken Beauty Model of the Month Campaign Website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "beauty",
+    "campaign",
+    "website"
+  ],
+  "author": "",
+  "license": "ISC"
+}
+

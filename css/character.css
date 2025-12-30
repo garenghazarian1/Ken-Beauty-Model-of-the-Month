@@ -1,0 +1,267 @@
+/* ============================================
+   KEN BEAUTY - CAMPAIGN GUIDE (No Avatar)
+   ============================================ */
+
+/* Floating Toggle Button */
+.guide-toggle-btn {
+  position: fixed !important;
+  bottom: 30px !important;
+  right: 30px !important;
+  width: 60px !important;
+  height: 60px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, #c9a962 0%, #e8d5a3 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 20px rgba(201, 169, 98, 0.4) !important;
+  cursor: pointer !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 28px !important;
+  transition: all 0.3s ease !important;
+  color: var(--charcoal) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.guide-toggle-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 25px rgba(201, 169, 98, 0.6);
+}
+
+.guide-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+/* Guide Widget */
+.guide-widget {
+  position: fixed;
+  bottom: 100px;
+  right: 30px;
+  width: 420px;
+  max-width: calc(100vw - 60px);
+  max-height: 80vh;
+  background: var(--charcoal);
+  border: 1px solid rgba(201, 169, 98, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  z-index: 1001;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.guide-widget.active {
+  display: flex;
+  animation: slideUp 0.3s ease;
+}
+
+.guide-widget.minimized {
+  height: auto;
+  max-height: 60px;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Widget Header */
+.guide-widget-header {
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(201, 169, 98, 0.1) 0%, rgba(201, 169, 98, 0.05) 100%);
+  border-bottom: 1px solid rgba(201, 169, 98, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.guide-widget-header h3 {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.guide-widget-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.guide-widget-controls button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid rgba(201, 169, 98, 0.3);
+  color: var(--gold);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.guide-widget-controls button:hover {
+  background: rgba(201, 169, 98, 0.2);
+  border-color: var(--gold);
+}
+
+/* Guide Container */
+.guide-container {
+  padding: 20px;
+  flex: 1;
+  overflow-y: auto;
+  max-height: calc(80vh - 200px);
+}
+
+.guide-content {
+  margin-bottom: 20px;
+}
+
+.guide-intro {
+  color: var(--text-on-dark-primary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Subtitles */
+.guide-subtitle {
+  padding: 15px;
+  background: rgba(201, 169, 98, 0.1);
+  border-radius: 12px;
+  border-left: 3px solid var(--gold);
+  color: var(--text-on-dark-primary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-top: 15px;
+  min-height: 60px;
+  display: none;
+}
+
+.guide-subtitle:not(:empty) {
+  display: block;
+}
+
+/* Controls */
+.guide-controls {
+  padding: 15px 20px;
+  border-top: 1px solid rgba(201, 169, 98, 0.2);
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  background: rgba(201, 169, 98, 0.05);
+}
+
+.guide-controls button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(201, 169, 98, 0.2);
+  border: 1px solid rgba(201, 169, 98, 0.3);
+  color: var(--gold);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.guide-controls button:hover {
+  background: rgba(201, 169, 98, 0.3);
+  transform: scale(1.1);
+}
+
+.guide-controls button:active {
+  transform: scale(0.95);
+}
+
+/* Topics */
+.guide-topics {
+  padding: 20px;
+  border-top: 1px solid rgba(201, 169, 98, 0.2);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  background: rgba(201, 169, 98, 0.03);
+}
+
+.topic-btn {
+  padding: 12px 16px;
+  background: rgba(201, 169, 98, 0.1);
+  border: 1px solid rgba(201, 169, 98, 0.3);
+  border-radius: 12px;
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.topic-btn:hover {
+  background: rgba(201, 169, 98, 0.2);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.topic-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .guide-widget {
+    right: 15px;
+    left: 15px;
+    width: auto;
+    bottom: 80px;
+    max-height: calc(100vh - 100px);
+  }
+
+  .guide-toggle-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    font-size: 24px;
+  }
+
+  .guide-topics {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-container {
+    max-height: calc(100vh - 300px);
+  }
+}
+
+/* Scrollbar */
+.guide-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.guide-container::-webkit-scrollbar-track {
+  background: rgba(201, 169, 98, 0.1);
+  border-radius: 3px;
+}
+
+.guide-container::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 98, 0.4);
+  border-radius: 3px;
+}
+
+.guide-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 169, 98, 0.6);
+}
+

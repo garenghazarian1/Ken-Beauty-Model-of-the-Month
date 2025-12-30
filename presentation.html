@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ken Beauty Campaign - Owner Presentation</title>
+    <link rel="stylesheet" href="css/shared.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Outfit', sans-serif;
+        background: var(--charcoal);
+        color: var(--white);
+        overflow-x: hidden;
+      }
+
+      .presentation-container {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Navigation Bar */
+      .presentation-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(26, 26, 26, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 15px 30px;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(201, 169, 98, 0.2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .presentation-nav h1 {
+        font-family: 'Cormorant Garamond', serif;
+        color: var(--gold);
+        font-size: 1.5rem;
+      }
+
+      .nav-controls {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .nav-btn {
+        padding: 10px 20px;
+        background: rgba(201, 169, 98, 0.2);
+        border: 1px solid rgba(201, 169, 98, 0.3);
+        color: var(--gold);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+      }
+
+      .nav-btn:hover {
+        background: rgba(201, 169, 98, 0.3);
+        transform: translateY(-2px);
+      }
+
+      .slide-counter {
+        color: var(--text-on-dark-secondary);
+        font-size: 0.9rem;
+      }
+
+      /* Slides Container */
+      .slides-container {
+        margin-top: 70px;
+        position: relative;
+      }
+
+      .slide {
+        min-height: calc(100vh - 70px);
+        padding: 60px 40px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .slide.active {
+        display: flex;
+        opacity: 1;
+      }
+
+      .slide-content {
+        max-width: 1200px;
+        width: 100%;
+        text-align: center;
+      }
+
+      /* Slide Types */
+      .slide-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 3.5rem;
+        color: var(--gold);
+        margin-bottom: 20px;
+        line-height: 1.2;
+      }
+
+      .slide-subtitle {
+        font-size: 1.5rem;
+        color: var(--text-on-dark-secondary);
+        margin-bottom: 40px;
+        font-weight: 300;
+      }
+
+      .slide-text {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        color: var(--text-on-dark-primary);
+        max-width: 900px;
+        margin: 0 auto 30px;
+      }
+
+      .slide-list {
+        text-align: left;
+        max-width: 800px;
+        margin: 0 auto;
+        list-style: none;
+      }
+
+      .slide-list li {
+        font-size: 1.1rem;
+        line-height: 2;
+        color: var(--text-on-dark-primary);
+        padding-left: 30px;
+        position: relative;
+        margin-bottom: 15px;
+      }
+
+      .slide-list li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--gold);
+        font-weight: bold;
+        font-size: 1.3rem;
+      }
+
+      /* Feature Cards */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      .feature-card {
+        background: rgba(201, 169, 98, 0.1);
+        border: 1px solid rgba(201, 169, 98, 0.2);
+        border-radius: 16px;
+        padding: 30px;
+        text-align: left;
+        transition: all 0.3s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--gold);
+        box-shadow: 0 10px 30px rgba(201, 169, 98, 0.2);
+      }
+
+      .feature-card h3 {
+        font-family: 'Cormorant Garamond', serif;
+        color: var(--gold);
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+      }
+
+      .feature-card p {
+        color: var(--text-on-dark-primary);
+        line-height: 1.6;
+      }
+
+      /* Stats */
+      .stats-container {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        margin-top: 50px;
+        flex-wrap: wrap;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 4rem;
+        color: var(--gold);
+        font-weight: 600;
+        display: block;
+      }
+
+      .stat-label {
+        color: var(--text-on-dark-secondary);
+        font-size: 1.1rem;
+        margin-top: 10px;
+      }
+
+      /* CTA Buttons */
+      .cta-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 40px;
+        flex-wrap: wrap;
+      }
+
+      .cta-btn {
+        padding: 15px 40px;
+        background: linear-gradient(135deg, #c9a962 0%, #e8d5a3 100%);
+        color: var(--charcoal);
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .cta-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(201, 169, 98, 0.4);
+      }
+
+      .cta-btn-secondary {
+        background: transparent;
+        border: 2px solid var(--gold);
+        color: var(--gold);
+      }
+
+      .cta-btn-secondary:hover {
+        background: rgba(201, 169, 98, 0.1);
+      }
+
+      /* Demo Preview */
+      .demo-preview {
+        margin-top: 40px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 2px solid rgba(201, 169, 98, 0.3);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+
+      .demo-preview iframe {
+        width: 100%;
+        height: 600px;
+        border: none;
+      }
+
+      /* Keyboard Navigation Hint */
+      .keyboard-hint {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(26, 26, 26, 0.9);
+        padding: 12px 24px;
+        border-radius: 8px;
+        border: 1px solid rgba(201, 169, 98, 0.3);
+        font-size: 0.85rem;
+        color: var(--text-on-dark-secondary);
+        z-index: 999;
+      }
+
+      .keyboard-hint kbd {
+        background: rgba(201, 169, 98, 0.2);
+        padding: 4px 8px;
+        border-radius: 4px;
+        margin: 0 4px;
+        font-family: monospace;
+      }
+
+      @media (max-width: 768px) {
+        .slide-title {
+          font-size: 2.5rem;
+        }
+
+        .slide-subtitle {
+          font-size: 1.2rem;
+        }
+
+        .slide-text {
+          font-size: 1rem;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-controls {
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .nav-btn {
+          padding: 8px 16px;
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="presentation-container">
+      <!-- Navigation -->
+      <nav class="presentation-nav">
+        <h1>Ken Beauty Campaign Presentation</h1>
+        <div class="nav-controls">
+          <button class="nav-btn" onclick="previousSlide()">← Previous</button>
+          <span class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">10</span>
+          </span>
+          <button class="nav-btn" onclick="nextSlide()">Next →</button>
+        </div>
+      </nav>
+
+      <!-- Slides -->
+      <div class="slides-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+          <div class="slide-content">
+            <h1 class="slide-title">Model of the Month Campaign</h1>
+            <p class="slide-subtitle">Transform Your Business with Real Client Stories</p>
+            <p class="slide-text">
+              A premium brand experience that turns everyday clients into celebrated ambassadors
+            </p>
+            <div class="cta-buttons">
+              <button class="cta-btn" onclick="nextSlide()">Start Presentation</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: The Opportunity -->
+        <div class="slide">
+          <div class="slide-content">
+            <h2 class="slide-title">The Opportunity</h2>
+            <p class="slide-subtitle">Why This Campaign Matters</p>
+            <ul class="slide-list">
+              <li>Showcase real transformations and build authentic brand stories</li>
+              <li>Increase client engagement and social media presence</li>
+              <li>Create monthly content that drives new bookings</li>
+              <li>Build a community around your brand</li>
+              <li>Turn satisfied clients into brand ambassadors</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Slide 3: How It Works -->
+        <div class="slide">
+          <div class="slide-content">
+            <h2 class="slide-title">How It Works</h2>
+            <p class="slide-subtitle">Simple, Flexible, Client-Friendly</p>
+            <div class="features-grid">
+              <div class="feature-card">
+                <h3>1. Enrollment</h3>
+                <p>Clients join during the first 3 weeks of each month. No pressure, just excitement!</p>
+              </div>
+              <div class="feature-card">
+                <h3>2. Transformation</h3>
+                <p>Your team creates stunning videos showcasing each client's transformation.</p>
+              </div>
+              <div class="feature-card">
+                <h3>3. Voting</h3>
+                <p>Voting starts when videos are ready - flexible timing that prioritizes quality.</p>
+              </div>
+              <div class="feature-card">
+                <h3>4. Winner</h3>
+                <p>Monthly winner announced, rewarded, and featured across all channels.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Key Benefits -->
+        <div class="slide">
+          <div class="slide-content">
+            <h2 class="slide-title">Key Benefits</h2>
+            <p class="slide-subtitle">What This Campaign Delivers</p>
+            <div class="features-grid">
+              <div class="feature-card">
+                <h3>📈 Business Growth</h3>
+                <p>Increased bookings, client retention, and word-of-mouth referrals</p>
+              </div>
+              <div class="feature-card">
+                <h3>📱 Social Media</h3>
+                <p>Monthly content that grows your following and engagement</p>
+              </div>
+              <div class="feature-card">
+                <h3>⭐ Client Experience</h3>
+                <p>Clients feel special, creating emotional connection to your brand</p>
+              </div>
+              <div class="feature-card">
+                <h3>🎯 Brand Building</h3>
+                <p>Professional content that elevates your salon's reputation</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5: The Website -->
+        <div class="slide">
+          <div class="slide-content">
+            <h2 class="slide-title">Professional Website</h2>
+            <p class="slide-subtitle">Complete Campaign Platform</p>
+            <ul class="slide-list">
+              <li>Beautiful, modern design matching Ken Beauty aesthetic</li>
+              <li>Mobile-responsive - works perfectly on all devices</li>
+              <li>Interactive campaign guide with voice explanations</li>
+              <li>Clear information about rewards, timeline, and participation</li>
+              <li>Easy navigation and professional presentation</li>
+            </ul>
+            <div class="cta-buttons">
+              <a href="index.html" class="cta-btn" target="_blank">View Live Website</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 6: Features Showcase -->
+        <div class="slide">
+          <div class="slide-content">
+            <h2 class="slide-title">Website Features</h2>
+            <p class="slide-subtitle">Everything You Need in One Place</p>
+            <div class="features-grid">
+              <div class="feature-card">
+                <h3>Campaign Overview</h3>
+                <p>Clear explanation of the campaign concept and benefits</p>
+              </div>
+              <div class="feature-card">
+                <h3>How It Works</h3>
+                <p>Step-by-step guide for clients and staff</p>
+              </div>
+              <div class="feature-card">
+                <h3>Rewards Section</h3>
+                <p>Showcase prizes and benefits to attract participants</p>
+              </div>
+              <div class="feature-card">
+                <h3>Timeline</h3>
+                <p>Flexible schedule that prioritizes client experience</p>
+              </div>
+              <div class="feature-card">
+                <h3>Staff Guide</h3>
+                <p>Complete guide for your team to execute flawlessly</p>
+              </div>
+              <div class="feature-card">
+                <h3>Contact/Join</h3>
+                <p>Easy way for clients to participate</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 7: ROI & Impact -->
+        <div class="slide">
+          <div class="slide-content">
+            <h2 class="slide-title">Expected Impact</h2>
+            <p class="slide-subtitle">Measurable Results</p>
+            <div class="stats-container">
+              <div class="stat-item">
+                <span class="stat-number">+30%</span>
+                <span class="stat-label">Social Media Engagement</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">+20%</span>
+                <span class="stat-label">Monthly Bookings</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">12x</span>
+                <span class="stat-label">Monthly Content Pieces</span>
+              </div>
+            </div>
+            <p class="slide-text" style="margin-top: 50px;">
+              Each month creates new opportunities for growth, engagement, and brand building
+            </p>
+          </div>
+        </div>
+
+        <!-- Slide 8: Implementation -->
+        <div class="slide">
+          <div class="slide-content">
+            <h2 class="slide-title">Easy Implementation</h2>
+            <p class="slide-subtitle">Ready to Launch</p>
+            <ul class="slide-list">
+              <li>Website is complete and ready to use</li>
+              <li>Staff guide included for smooth execution</li>
+              <li>Flexible timeline adapts to your schedule</li>
+              <li>No complex technology - simple and effective</li>
+              <li>Can start immediately or plan for next month</li>
+            </ul>
+            <p class="slide-text" style="margin-top: 30px; color: var(--gold);">
+              Everything is prepared - you just need to start the campaign!
+            </p>
+          </div>
+        </div>
+
+        <!-- Slide 9: Why Now -->
+        <div class="slide">
+          <div class="slide-content">
+            <h2 class="slide-title">Why Start Now?</h2>
+            <p class="slide-subtitle">The Perfect Time</p>
+            <div class="features-grid">
+              <div class="feature-card">
+                <h3>2026 Fresh Start</h3>
+                <p>Begin the year with an exciting new initiative that sets you apart</p>
+              </div>
+              <div class="feature-card">
+                <h3>Competitive Advantage</h3>
+                <p>Stand out from competitors with a unique, engaging campaign</p>
+              </div>
+              <div class="feature-card">
+                <h3>Client Demand</h3>
+                <p>People love being part of something special - this creates that opportunity</p>
+              </div>
+              <div class="feature-card">
+                <h3>Low Risk, High Reward</h3>
+                <p>Minimal investment, maximum impact on your brand and business</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 10: Call to Action -->
+        <div class="slide">
+          <div class="slide-content">
+            <h2 class="slide-title">Ready to Transform Your Business?</h2>
+            <p class="slide-subtitle">Let's Make 2026 Your Best Year Yet</p>
+            <p class="slide-text">
+              The campaign is ready. The website is live. Your team has everything they need.
+              <br><br>
+              All that's left is to say "yes" and watch your business grow.
+            </p>
+            <div class="cta-buttons">
+              <a href="index.html" class="cta-btn" target="_blank">Explore Website</a>
+              <button class="cta-btn cta-btn-secondary" onclick="goToSlide(1)">Review Again</button>
+            </div>
+            <p class="slide-text" style="margin-top: 50px; font-size: 1rem; color: var(--gold);">
+              Questions? Let's discuss how this campaign can work for Ken Beauty
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Keyboard Navigation Hint -->
+      <div class="keyboard-hint">
+        Use <kbd>←</kbd> <kbd>→</kbd> arrow keys or click buttons to navigate
+      </div>
+    </div>
+
+    <script>
+      let currentSlideIndex = 0;
+      const slides = document.querySelectorAll('.slide');
+      const totalSlides = slides.length;
+
+      document.getElementById('totalSlides').textContent = totalSlides;
+
+      function updateSlide() {
+        slides.forEach((slide, index) => {
+          slide.classList.remove('active');
+          if (index === currentSlideIndex) {
+            slide.classList.add('active');
+          }
+        });
+        document.getElementById('currentSlide').textContent = currentSlideIndex + 1;
+      }
+
+      function nextSlide() {
+        if (currentSlideIndex < totalSlides - 1) {
+          currentSlideIndex++;
+          updateSlide();
+        }
+      }
+
+      function previousSlide() {
+        if (currentSlideIndex > 0) {
+          currentSlideIndex--;
+          updateSlide();
+        }
+      }
+
+      function goToSlide(index) {
+        currentSlideIndex = index - 1;
+        updateSlide();
+      }
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          previousSlide();
+        } else if (e.key === 'Home') {
+          goToSlide(1);
+        } else if (e.key === 'End') {
+          goToSlide(totalSlides);
+        }
+      });
+
+      // Touch/swipe support for mobile
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      document.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      });
+
+      document.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      });
+
+      function handleSwipe() {
+        if (touchEndX < touchStartX - 50) {
+          nextSlide();
+        }
+        if (touchEndX > touchStartX + 50) {
+          previousSlide();
+        }
+      }
+    </script>
+  </body>
+</html>
+
